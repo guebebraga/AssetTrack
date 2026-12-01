@@ -90,64 +90,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const SizedBox(height: 28),
                     TextField(
                       controller: _emailController,
-                      decoration: InputDecoration(
-                        labelText: 'Correo',
-                        filled: true,
-                        fillColor: Colors.white,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 15,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.border),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.border),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.blue,
-                            width: 1.6,
-                          ),
-                        ),
-                        labelStyle: const TextStyle(color: AppColors.muted),
-                        hintStyle: const TextStyle(color: AppColors.muted),
-                      ),
+                      decoration: const InputDecoration(labelText: 'Correo'),
                       keyboardType: TextInputType.emailAddress,
                       enabled: !_busy,
                     ),
                     const SizedBox(height: 12),
                     TextField(
                       controller: _passwordController,
-                      decoration: InputDecoration(
-                        labelText: 'Contraseña',
-                        filled: true,
-                        fillColor: Colors.white,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 15,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.border),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.border),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.blue,
-                            width: 1.6,
-                          ),
-                        ),
-                        labelStyle: const TextStyle(color: AppColors.muted),
-                        hintStyle: const TextStyle(color: AppColors.muted),
-                      ),
+                      decoration: const InputDecoration(labelText: 'Contraseña'),
                       enabled: !_busy,
                       obscureText: true,
                       onSubmitted: (_) => _submit(),
@@ -159,12 +109,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ? const SizedBox(
                               height: 18,
                               width: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
                             )
                           : const Icon(Icons.login_rounded),
                       label: Text(_busy ? 'Ingresando...' : 'Ingresar'),
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.navy,
+                        foregroundColor: Colors.white,
                         minimumSize: const Size(0, 50),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
